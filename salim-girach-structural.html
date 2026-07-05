@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Salim Girach — Consulting Structural Engineers, Karachi</title>
+<meta name="description" content="Structural design, analysis and supervision of educational, industrial, commercial and institutional buildings. ACI &amp; UBC codes. Karachi, Pakistan. Practising since 1972.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,500;10..72,700;10..72,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vellum:#F3F2ED;
+  --vellum-2:#ECEBE4;
+  --ink:#16232F;
+  --steel:#54626C;
+  --line:#C9CDC6;
+  --line-soft:#DFE1DA;
+  --red:#9E2B25;
+  --frame:22px;
+  --display:"Big Shoulders",sans-serif;
+  --body:"IBM Plex Sans",sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--body);
+  background:var(--vellum);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--ink);color:var(--vellum)}
+
+/* ---------- drawing-sheet frame ---------- */
+.sheet-frame{
+  position:fixed;inset:10px;
+  border:1.5px solid var(--ink);
+  pointer-events:none;z-index:60;
+}
+.sheet-frame::before{
+  content:"";position:absolute;inset:5px;
+  border:0.5px solid var(--ink);
+}
+.tick{position:fixed;z-index:61;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--steel);pointer-events:none}
+.tick.t1{top:12px;left:50%;transform:translateX(-50%)}
+.tick.t2{bottom:12px;left:50%;transform:translateX(-50%)}
+.tick.t3{left:13px;top:50%;transform:rotate(-90deg) translateX(50%);transform-origin:left center}
+.tick.t4{right:13px;top:50%;transform:rotate(90deg) translateX(-50%);transform-origin:right center}
+@media(max-width:720px){
+  .sheet-frame{inset:6px}
+  .tick{display:none}
+  :root{--frame:14px}
+}
+
+main{padding:var(--frame)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* ---------- utilities ---------- */
+.sheetlabel{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--steel);text-transform:uppercase;
+  display:flex;align-items:center;gap:14px;
+}
+.sheetlabel .no{color:var(--red);font-weight:500}
+.sheetlabel::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* dimension divider */
+.dim{
+  display:flex;align-items:center;gap:0;height:14px;margin:0;
+  color:var(--steel);
+}
+.dim::before,.dim::after{content:"";flex:1;height:1px;background:var(--ink)}
+.dim span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;padding:0 12px;white-space:nowrap;
+}
+.dim i{width:7px;height:7px;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);flex:none}
+.dim i.l{transform:rotate(45deg);margin-right:-4px}
+.dim i.r{transform:rotate(225deg);margin-left:-4px}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:var(--frame);z-index:50;
+  background:var(--vellum);
+  border-bottom:1px solid var(--ink);
+}
+.nav{
+  max-width:1100px;margin:0 auto;
+  padding:14px clamp(18px,4vw,48px);
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.brand em{font-style:normal;color:var(--red)}
+nav ul{display:flex;gap:26px;list-style:none;flex-wrap:wrap}
+nav a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--steel);text-decoration:none;padding:4px 0;
+}
+nav a:hover{color:var(--red)}
+nav a:focus-visible,.brand:focus-visible,a:focus-visible,button:focus-visible{
+  outline:2px solid var(--red);outline-offset:3px;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,84px);position:relative;overflow:hidden}
+.hero .grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(180deg,transparent,#000 20%,#000 75%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 75%,transparent);
+}
+.hero .wrap{position:relative}
+.hero h1{
+  font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(52px,10.5vw,132px);
+  line-height:.92;letter-spacing:.005em;
+  margin:26px 0 30px;
+}
+.hero h1 .ol{
+  -webkit-text-stroke:1.4px var(--ink);
+  color:transparent;
+}
+.hero p.lede{max-width:56ch;color:var(--steel);font-size:clamp(16px,1.6vw,18px)}
+.hero p.lede strong{color:var(--ink);font-weight:600}
+.hero-meta{
+  display:flex;gap:clamp(20px,5vw,64px);flex-wrap:wrap;
+  margin-top:44px;padding-top:22px;border-top:1px solid var(--ink);
+}
+.hm{font-family:var(--mono)}
+.hm b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,38px);letter-spacing:.02em}
+.hm span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.rev{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--red);text-transform:uppercase;
+}
+.rev::before{
+  content:"";width:0;height:0;
+  border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--red);
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(52px,7vw,92px) 0}
+section+.dim{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h2{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:.01em;
+  margin:18px 0 14px;
+}
+.sub{color:var(--steel);max-width:62ch}
+
+/* principal */
+.principal{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
+.principal .bio p+p{margin-top:14px}
+.stamp{
+  border:1.5px solid var(--ink);padding:22px 22px 18px;position:relative;background:var(--vellum);
+}
+.stamp::after{content:"";position:absolute;inset:5px;border:.5px solid var(--ink);pointer-events:none}
+.stamp h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:24px;letter-spacing:.03em}
+.stamp .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:4px 0 16px}
+.stamp dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px}
+.stamp dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);padding-top:3px}
+.stamp dd{color:var(--ink)}
+@media(max-width:840px){.principal{grid-template-columns:1fr}}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.cap{background:var(--vellum);padding:26px 24px 30px}
+.cap .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--red)}
+.cap h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:21px;letter-spacing:.03em;margin:10px 0 8px}
+.cap p{font-size:14.5px;color:var(--steel)}
+.cap ul{list-style:none;margin-top:12px}
+.cap li{
+  font-family:var(--mono);font-size:12px;color:var(--ink);
+  padding:6px 0;border-top:1px dashed var(--line);
+}
+@media(max-width:840px){.caps{grid-template-columns:1fr}}
+
+/* featured projects */
+.projects{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.proj{
+  background:var(--vellum);display:grid;
+  grid-template-columns:120px minmax(0,1fr) minmax(0,340px);
+  gap:26px;padding:28px clamp(18px,3vw,34px);align-items:center;
+}
+.proj .id{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em}
+.proj h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,27px);text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.proj .loc{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-top:6px}
+.proj .desc{font-size:14px;color:var(--steel);margin-top:8px;max-width:52ch}
+.proj svg{width:100%;height:auto;display:block}
+.proj svg .s{stroke:var(--ink);stroke-width:1.1;fill:none}
+.proj svg .f{stroke:var(--ink);stroke-width:1.1;fill:var(--vellum-2)}
+.proj svg .r{stroke:var(--red);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.proj svg .g{stroke:var(--line);stroke-width:1}
+@media(max-width:900px){
+  .proj{grid-template-columns:1fr}
+  .proj svg{max-width:340px}
+}
+
+/* schedule table */
+.schedule{margin-top:36px;border:1.5px solid var(--ink);overflow-x:auto;background:var(--vellum)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+caption{
+  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:12px 18px;border-bottom:1.5px solid var(--ink);color:var(--ink);background:var(--vellum-2);
+}
+caption b{color:var(--red);font-weight:500}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);
+  text-align:left;padding:10px 18px;border-bottom:1px solid var(--ink);font-weight:500;
+}
+td{padding:9px 18px;border-bottom:1px solid var(--line-soft);font-size:14px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.ref{font-family:var(--mono);font-size:11.5px;color:var(--steel);white-space:nowrap}
+td.cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+
+/* contact / title block */
+.titleblock{
+  margin-top:36px;border:1.5px solid var(--ink);
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--vellum);
+}
+.tb{padding:24px 26px;border-right:1px solid var(--ink)}
+.tb:last-child{border-right:none}
+.tb h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin-bottom:12px;font-weight:500}
+.tb p{font-size:15px}
+.tb a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.tb a:hover{border-bottom-color:var(--red);color:var(--red)}
+.tb .big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.05;letter-spacing:.03em}
+.tb .big em{font-style:normal;color:var(--red)}
+@media(max-width:840px){
+  .titleblock{grid-template-columns:1fr}
+  .tb{border-right:none;border-bottom:1px solid var(--ink)}
+  .tb:last-child{border-bottom:none}
+}
+
+footer{padding:26px 0 40px}
+.foot{
+  max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,48px);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="sheet-frame" aria-hidden="true"></div>
+<span class="tick t1" aria-hidden="true">SHT — MSG / STRUCTURAL — KARACHI</span>
+<span class="tick t2" aria-hidden="true">SCALE N.T.S. — ALL DIMENSIONS TO BE VERIFIED ON SITE</span>
+<span class="tick t3" aria-hidden="true">ACI 318 · UBC</span>
+<span class="tick t4" aria-hidden="true">EST. PRACTICE 1972</span>
+
+<main>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">M. Salim Girach <em>/</em> Structural</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#principal">Principal</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-00</span> General notes — consulting structural engineers, Karachi</div>
+    <h1>Designed to<br><span class="ol">carry the load.</span></h1>
+    <p class="lede"><strong>Structural design, analysis, vetting and supervision</strong> of educational, industrial, commercial and residential buildings — from ten-storey hostel towers to textile mills, power stations and precast low-cost housing. Every member sized to ACI and UBC codes.</p>
+    <div class="hero-meta">
+      <div class="hm"><b>1972</b><span>NED graduate</span></div>
+      <div class="hm"><b>50+</b><span>Years in practice</span></div>
+      <div class="hm"><b>40+</b><span>Major projects</span></div>
+      <div class="hm" style="align-self:center"><span class="rev">Rev A — current issue</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="dim" aria-hidden="true"><i class="l"></i><span>SECTION 01 — PRINCIPAL</span><i class="r"></i></div>
+
+<!-- PRINCIPAL -->
+<section id="principal">
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-01</span> Principal engineer</div>
+    <h2>Five decades on the drawing board</h2>
+    <div class="principal" style="margin-top:26px">
+      <div class="bio">
+        <p class="sub">Muhammad Salim Girach graduated from NED Engineering College, Karachi, in 1972 and built his career inside some of the region's most respected consultancies — <strong style="color:var(--ink)">Thariani &amp; Co., NESPAK, Rashid Engineering (Saudi Arabia), Akbar Associates and Shahzad Associates</strong> — managing educational, industrial, residential and commercial projects across Pakistan and the Gulf.</p>
+        <p class="sub">He established his own practice in 2020, and has since designed and supervised public-sector colleges, hostel towers, rehabilitation facilities, mills and industrial plants. The firm's approach is unchanged after fifty years: rigorous analysis, code-compliant detailing, and drawings a contractor can actually build from.</p>
+      </div>
+      <div class="stamp">
+        <h3>M. Salim Girach</h3>
+        <p class="role">Principal — Structural Engineer</p>
+        <dl>
+          <dt>Degree</dt><dd>B.E. Civil, NED Engineering College, 1972</dd>
+          <dt>Codes</dt><dd>ACI 318 · UBC — complete working familiarity</dd>
+          <dt>Career</dt><dd>Thariani &amp; Co. · NESPAK · Rashid Engineering (KSA) · Akbar Associates · Shahzad Associates</dd>
+          <dt>Practice</dt><dd>Independent consultancy, Karachi — since 2020</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dim" aria-hidden="true"><i class="l"></i><span>SECTION 02 — CAPABILITIES</span><i class="r"></i></div>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-02</span> Scope of services</div>
+    <h2>Analysis, design, documentation</h2>
+    <p class="sub">Top-level structural design practice, carried through analysis software into contract documents, costing and correspondence.</p>
+    <div class="caps">
+      <div class="cap">
+        <span class="k">02.1</span>
+        <h3>Structural analysis &amp; design</h3>
+        <p>Full analysis and member design for RCC, structural steel and pre-engineered buildings, to ACI and UBC provisions.</p>
+        <ul>
+          <li>CSI ETABS — building analysis</li>
+          <li>CSI SAFE — slabs &amp; foundations</li>
+          <li>AutoCAD — structural drawings</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="k">02.2</span>
+        <h3>Vetting &amp; supervision</h3>
+        <p>Independent vetting of third-party designs and site supervision through construction — including structural steel sheds and industrial extensions.</p>
+        <ul>
+          <li>Design review &amp; proof checking</li>
+          <li>Construction supervision</li>
+          <li>Additions &amp; alteration works</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="k">02.3</span>
+        <h3>Estimation &amp; contracts</h3>
+        <p>Quantity estimation, costing and official contractual correspondence prepared to public-works standards.</p>
+        <ul>
+          <li>Excel — estimation &amp; costing</li>
+          <li>Contract correspondence</li>
+          <li>Client &amp; tender presentations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dim" aria-hidden="true"><i class="l"></i><span>SECTION 03 — RECENT WORKS</span><i class="r"></i></div>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-03</span> Designed &amp; supervised — recent issue</div>
+    <h2>Projects, last three years</h2>
+    <div class="projects">
+
+      <article class="proj reveal">
+        <span class="id">P-01<br>2023–</span>
+        <div>
+          <h3>10-Storey Hostel Buildings, NJV School</h3>
+          <p class="loc">Karachi — Hostels A &amp; B, Phase II</p>
+          <p class="desc">Twin ten-storey RCC hostel towers with podium amenities, designed and supervised for one of Karachi's oldest public schools.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of twin hostel towers">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="40" y="20" width="70" height="120"/>
+          <rect class="f" x="230" y="20" width="70" height="120"/>
+          <rect class="f" x="130" y="100" width="80" height="40"/>
+          <g class="s">
+            <line x1="40" y1="35" x2="110" y2="35"/><line x1="40" y1="50" x2="110" y2="50"/><line x1="40" y1="65" x2="110" y2="65"/><line x1="40" y1="80" x2="110" y2="80"/><line x1="40" y1="95" x2="110" y2="95"/><line x1="40" y1="110" x2="110" y2="110"/><line x1="40" y1="125" x2="110" y2="125"/>
+            <line x1="230" y1="35" x2="300" y2="35"/><line x1="230" y1="50" x2="300" y2="50"/><line x1="230" y1="65" x2="300" y2="65"/><line x1="230" y1="80" x2="300" y2="80"/><line x1="230" y1="95" x2="300" y2="95"/><line x1="230" y1="110" x2="300" y2="110"/><line x1="230" y1="125" x2="300" y2="125"/>
+            <line x1="130" y1="115" x2="210" y2="115"/>
+          </g>
+          <line class="r" x1="40" y1="12" x2="110" y2="12"/>
+          <line class="r" x1="230" y1="12" x2="300" y2="12"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-02</span>
+        <div>
+          <h3>Rice Mill, Port Qasim</h3>
+          <p class="loc">Port Qasim, Karachi — Industrial</p>
+          <p class="desc">Structural design of milling and storage facilities for a rice-processing plant in the Port Qasim industrial zone.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of a mill with silos">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="30" y="70" width="140" height="70"/>
+          <polyline class="s" points="30,70 100,45 170,70"/>
+          <rect class="f" x="200" y="50" width="30" height="90"/>
+          <rect class="f" x="245" y="50" width="30" height="90"/>
+          <rect class="f" x="290" y="50" width="30" height="90"/>
+          <path class="s" d="M200,50 L215,38 L230,50 M245,50 L260,38 L275,50 M290,50 L305,38 L320,50"/>
+          <line class="s" x1="55" y1="90" x2="55" y2="140"/><line class="s" x1="85" y1="90" x2="85" y2="140"/><line class="s" x1="115" y1="90" x2="115" y2="140"/><line class="s" x1="145" y1="90" x2="145" y2="140"/>
+          <line class="r" x1="30" y1="30" x2="170" y2="30"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-03</span>
+        <div>
+          <h3>Physical Medicine, Rehabilitation &amp; Autism Centre</h3>
+          <p class="loc">Sukkur — Department &amp; allied facilities</p>
+          <p class="desc">Construction of a purpose-built department for physical medicine and rehabilitation with an autism centre and allied facilities.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of an institutional building">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="30" y="60" width="280" height="80"/>
+          <rect class="f" x="140" y="40" width="60" height="100"/>
+          <g class="s">
+            <line x1="30" y1="100" x2="140" y2="100"/><line x1="200" y1="100" x2="310" y2="100"/>
+            <rect x="45" y="72" width="18" height="18"/><rect x="80" y="72" width="18" height="18"/><rect x="115" y="72" width="14" height="18"/>
+            <rect x="212" y="72" width="18" height="18"/><rect x="247" y="72" width="18" height="18"/><rect x="282" y="72" width="18" height="18"/>
+            <rect x="45" y="110" width="18" height="18"/><rect x="80" y="110" width="18" height="18"/>
+            <rect x="212" y="110" width="18" height="18"/><rect x="247" y="110" width="18" height="18"/><rect x="282" y="110" width="18" height="18"/>
+            <path d="M150,140 L150,112 A20,20 0 0 1 190,112 L190,140"/>
+          </g>
+          <line class="r" x1="140" y1="32" x2="200" y2="32"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-04</span>
+        <div>
+          <h3>Government Degree College, Jamia Millia</h3>
+          <p class="loc">Malir, Karachi — Education</p>
+          <p class="desc">Two-storey academic block with arcaded verandahs, designed for the Sindh college education department.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of a college block with arcade">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="25" y="55" width="290" height="85"/>
+          <g class="s">
+            <line x1="25" y1="97" x2="315" y2="97"/>
+            <path d="M45,97 L45,72 A11,11 0 0 1 67,72 L67,97 M85,97 L85,72 A11,11 0 0 1 107,72 L107,97 M125,97 L125,72 A11,11 0 0 1 147,72 L147,97 M165,97 L165,72 A11,11 0 0 1 187,72 L187,97 M205,97 L205,72 A11,11 0 0 1 227,72 L227,97 M245,97 L245,72 A11,11 0 0 1 267,72 L267,97 M285,97 L285,72 A11,11 0 0 1 307,72 L307,97"/>
+            <rect x="45" y="108" width="22" height="20"/><rect x="85" y="108" width="22" height="20"/><rect x="125" y="108" width="22" height="20"/><rect x="165" y="108" width="22" height="20"/><rect x="205" y="108" width="22" height="20"/><rect x="245" y="108" width="22" height="20"/><rect x="285" y="108" width="22" height="20"/>
+          </g>
+          <line class="r" x1="25" y1="47" x2="315" y2="47"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-05</span>
+        <div>
+          <h3>Government Boys Degree Science &amp; Commerce College</h3>
+          <p class="loc">Orangi (Banaras Chowk), Karachi — Education</p>
+          <p class="desc">Multi-wing two-storey science and commerce college with a central entrance block.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of a multi-wing college">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="20" y="70" width="120" height="70"/>
+          <rect class="f" x="200" y="70" width="120" height="70"/>
+          <rect class="f" x="140" y="55" width="60" height="85"/>
+          <g class="s">
+            <line x1="20" y1="105" x2="140" y2="105"/><line x1="200" y1="105" x2="320" y2="105"/>
+            <rect x="34" y="80" width="16" height="16"/><rect x="64" y="80" width="16" height="16"/><rect x="94" y="80" width="16" height="16"/><rect x="118" y="80" width="12" height="16"/>
+            <rect x="214" y="80" width="16" height="16"/><rect x="244" y="80" width="16" height="16"/><rect x="274" y="80" width="16" height="16"/><rect x="298" y="80" width="12" height="16"/>
+            <rect x="34" y="114" width="16" height="16"/><rect x="64" y="114" width="16" height="16"/><rect x="94" y="114" width="16" height="16"/>
+            <rect x="214" y="114" width="16" height="16"/><rect x="244" y="114" width="16" height="16"/><rect x="274" y="114" width="16" height="16"/>
+            <rect x="155" y="70" width="30" height="14"/>
+            <path d="M158,140 L158,115 A12,12 0 0 1 182,115 L182,140"/>
+          </g>
+          <line class="r" x1="140" y1="47" x2="200" y2="47"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-06</span>
+        <div>
+          <h3>BS Block, Arts &amp; Commerce College</h3>
+          <p class="loc">Larkana — Education</p>
+          <p class="desc">Three-storey BS programme block with brick-faced entrance tower, added to the existing arts and commerce college.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line elevation of a three-storey block with entrance tower">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <rect class="f" x="25" y="40" width="290" height="100"/>
+          <rect class="f" x="205" y="28" width="55" height="112"/>
+          <g class="s">
+            <line x1="25" y1="73" x2="205" y2="73"/><line x1="25" y1="106" x2="205" y2="106"/>
+            <line x1="260" y1="73" x2="315" y2="73"/><line x1="260" y1="106" x2="315" y2="106"/>
+            <rect x="40" y="50" width="18" height="15"/><rect x="75" y="50" width="18" height="15"/><rect x="110" y="50" width="18" height="15"/><rect x="145" y="50" width="18" height="15"/><rect x="180" y="50" width="15" height="15"/>
+            <rect x="40" y="83" width="18" height="15"/><rect x="75" y="83" width="18" height="15"/><rect x="110" y="83" width="18" height="15"/><rect x="145" y="83" width="18" height="15"/><rect x="180" y="83" width="15" height="15"/>
+            <rect x="40" y="116" width="18" height="15"/><rect x="75" y="116" width="18" height="15"/><rect x="110" y="116" width="18" height="15"/><rect x="145" y="116" width="18" height="15"/><rect x="180" y="116" width="15" height="15"/>
+            <rect x="270" y="50" width="14" height="15"/><rect x="270" y="83" width="14" height="15"/><rect x="270" y="116" width="14" height="15"/>
+            <path d="M215,140 L215,116 A17,17 0 0 1 249,116 L249,140"/>
+            <line x1="205" y1="28" x2="260" y2="28"/>
+          </g>
+          <line class="r" x1="205" y1="20" x2="260" y2="20"/>
+        </svg>
+      </article>
+
+      <article class="proj reveal">
+        <span class="id">P-07</span>
+        <div>
+          <h3>Structural Steel Sheds, LTM-4</h3>
+          <p class="loc">Vetting assignment — Industrial</p>
+          <p class="desc">Independent vetting of structural steel shed designs — proof checking members, connections and stability against code provisions.</p>
+        </div>
+        <svg viewBox="0 0 340 150" role="img" aria-label="Line drawing of a steel truss shed">
+          <line class="g" x1="0" y1="140" x2="340" y2="140"/>
+          <g class="s">
+            <polyline points="40,140 40,80 170,45 300,80 300,140"/>
+            <line x1="40" y1="80" x2="300" y2="80"/>
+            <line x1="72" y1="80" x2="72" y2="140"/><line x1="268" y1="80" x2="268" y2="140"/>
+            <line x1="72" y1="80" x2="105" y2="63"/><line x1="105" y1="63" x2="105" y2="80"/>
+            <line x1="105" y1="80" x2="137" y2="54"/><line x1="137" y1="54" x2="137" y2="80"/>
+            <line x1="137" y1="80" x2="170" y2="45"/><line x1="170" y1="45" x2="170" y2="80"/>
+            <line x1="170" y1="80" x2="203" y2="54"/><line x1="203" y1="54" x2="203" y2="80"/>
+            <line x1="203" y1="80" x2="235" y2="63"/><line x1="235" y1="63" x2="235" y2="80"/>
+            <line x1="235" y1="80" x2="268" y2="80"/>
+          </g>
+          <line class="r" x1="40" y1="35" x2="300" y2="35"/>
+        </svg>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="dim" aria-hidden="true"><i class="l"></i><span>SECTION 04 — PROJECT SCHEDULE</span><i class="r"></i></div>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-04</span> Career project schedule</div>
+    <h2>Selected works, 1972 — present</h2>
+    <p class="sub">A schedule of major projects designed or supervised across the principal's consultancy career — industrial plants, mills, institutions, power facilities and housing.</p>
+    <div class="schedule">
+      <table>
+        <caption><b>SCHEDULE A</b> — SELECTED PROJECTS BY SECTOR</caption>
+        <thead><tr><th scope="col">Ref</th><th scope="col">Sector</th><th scope="col">Project</th><th scope="col">Location</th></tr></thead>
+        <tbody>
+          <tr><td class="ref">A-01</td><td class="cat">Textile</td><td>Extension of Premium Textile Mills</td><td>—</td></tr>
+          <tr><td class="ref">A-02</td><td class="cat">Textile</td><td>Fazal Textile Unit 2 extension</td><td>—</td></tr>
+          <tr><td class="ref">A-03</td><td class="cat">Textile</td><td>Extension &amp; renovation works at Gul Ahmed Textile Mills, incl. power houses &amp; substations</td><td>Landhi, Karachi</td></tr>
+          <tr><td class="ref">A-04</td><td class="cat">Textile</td><td>Extension of Grace Textile Mills</td><td>—</td></tr>
+          <tr><td class="ref">A-05</td><td class="cat">Textile</td><td>Extension of Nagina Cotton Mills</td><td>Kotri</td></tr>
+          <tr><td class="ref">A-06</td><td class="cat">Textile</td><td>Extension of Zahra Textile Mills</td><td>—</td></tr>
+          <tr><td class="ref">A-07</td><td class="cat">Textile</td><td>Mehran Jute Mills</td><td>Korangi, Karachi</td></tr>
+          <tr><td class="ref">A-08</td><td class="cat">Industrial</td><td>Warehouse &amp; workshop building (pre-engineered building)</td><td>Faisalabad</td></tr>
+          <tr><td class="ref">A-09</td><td class="cat">Industrial</td><td>Benz Maize Project</td><td>Faisalabad</td></tr>
+          <tr><td class="ref">A-10</td><td class="cat">Industrial</td><td>AGS Metals Ltd. — steel melting plant</td><td>Port Qasim</td></tr>
+          <tr><td class="ref">A-11</td><td class="cat">Industrial</td><td>Pak Nippon Industries</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-12</td><td class="cat">Industrial</td><td>Extension of Sandoz (Pak) Ltd.</td><td>Jamshoro</td></tr>
+          <tr><td class="ref">A-13</td><td class="cat">Industrial</td><td>Soap plant for National Detergents Ltd.</td><td>Kotri</td></tr>
+          <tr><td class="ref">A-14</td><td class="cat">Industrial</td><td>Industrial Clothings Ltd.</td><td>Landhi, Karachi</td></tr>
+          <tr><td class="ref">A-15</td><td class="cat">Industrial</td><td>Factory extension for Shield Corporation</td><td>Landhi, Karachi</td></tr>
+          <tr><td class="ref">A-16</td><td class="cat">Industrial</td><td>RCC shed for Dollar Corporation</td><td>SITE, Karachi</td></tr>
+          <tr><td class="ref">A-17</td><td class="cat">Power</td><td>Various buildings for 240 MW Pipri Thermal Power Station (KESC)</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-18</td><td class="cat">Power</td><td>Power house</td><td>Muzaffarabad</td></tr>
+          <tr><td class="ref">A-19</td><td class="cat">Institutional</td><td>Extension of Dawood Engineering College</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-20</td><td class="cat">Institutional</td><td>Extension &amp; modernization of PCSIR Laboratories Complex</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-21</td><td class="cat">Institutional</td><td>PCSIR Laboratories Complexes</td><td>Quetta · Lahore · Peshawar</td></tr>
+          <tr><td class="ref">A-22</td><td class="cat">Institutional</td><td>Face-lifting and addition/alteration works, Leather Research Centre</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-23</td><td class="cat">Institutional</td><td>Process control building for PSTC</td><td>Karachi</td></tr>
+          <tr><td class="ref">A-24</td><td class="cat">Institutional</td><td>National Bank of Pakistan building</td><td>Hyderabad</td></tr>
+          <tr><td class="ref">A-25</td><td class="cat">Healthcare</td><td>Superior Hospital</td><td>Lahore</td></tr>
+          <tr><td class="ref">A-26</td><td class="cat">Housing</td><td>Low-cost housing project using precast concrete construction</td><td>Surjani Town, Karachi</td></tr>
+          <tr><td class="ref">A-27</td><td class="cat">Housing</td><td>Various residential bungalows</td><td>Karachi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="dim" aria-hidden="true"><i class="l"></i><span>SECTION 05 — TITLE BLOCK / CONTACT</span><i class="r"></i></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sheetlabel"><span class="no">SHT S-05</span> Issue &amp; contact</div>
+    <h2>Start a project</h2>
+    <p class="sub">For design commissions, vetting assignments or site supervision, contact the office directly.</p>
+    <div class="titleblock">
+      <div class="tb">
+        <h3>Firm</h3>
+        <p class="big">M. Salim Girach <em>/</em> Consulting Structural Engineers</p>
+        <p style="margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--steel)">EST. PRACTICE 1972 · KARACHI</p>
+      </div>
+      <div class="tb">
+        <h3>Office</h3>
+        <p>B-9, CL-8/21 Akbar Apartments<br>Bleak House Road<br>Civil Lines, Karachi</p>
+      </div>
+      <div class="tb">
+        <h3>Correspondence</h3>
+        <p><a href="mailto:salimgirach@gmail.com">salimgirach@gmail.com</a></p>
+        <p style="margin-top:10px"><a href="tel:+923343726647">0334 3726647</a><br><a href="tel:+923002447738">0300 2447738</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <span>© M. Salim Girach — Consulting Structural Engineers</span>
+    <span>Drawn · Checked · Approved — MSG</span>
+  </div>
+</footer>
+</main>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return;
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
